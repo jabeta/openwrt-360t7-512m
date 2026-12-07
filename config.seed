@@ -1,0 +1,41 @@
+CONFIG_TARGET_mediatek=y
+CONFIG_TARGET_mediatek_filogic=y
+CONFIG_TARGET_mediatek_filogic_DEVICE_qihoo_360t7=y
+
+CONFIG_TARGET_ROOTFS_SQUASHFS=y
+CONFIG_TARGET_ROOTFS_PARTSIZE=104
+
+CONFIG_PACKAGE_luci=y
+
+# Theme + dashboard
+CONFIG_PACKAGE_luci-theme-vantage=y
+CONFIG_PACKAGE_luci-app-vantage=y
+
+# EasyMesh (batman-adv / mt76, compatible with official OpenWrt)
+CONFIG_PACKAGE_luci-app-easymesh=y
+CONFIG_PACKAGE_batctl-default=y
+CONFIG_PACKAGE_kmod-batman-adv=y
+CONFIG_PACKAGE_dawn=y
+CONFIG_PACKAGE_wpad-mesh-openssl=y
+CONFIG_PACKAGE_wpad-basic-mbedtls=n
+CONFIG_PACKAGE_wpad-openssl=n
+
+# SSR-Plus
+CONFIG_PACKAGE_luci-app-ssr-plus=y
+
+# IPv6
+CONFIG_PACKAGE_luci-proto-ipv6=y
+CONFIG_PACKAGE_odhcp6c=y
+CONFIG_PACKAGE_odhcpd-ipv6only=y
+
+# USB
+CONFIG_PACKAGE_kmod-usb-core=y
+CONFIG_PACKAGE_kmod-usb2=y
+CONFIG_PACKAGE_kmod-usb3=y
+
+CONFIG_DEVMEM=y
+CONFIG_DEVTMPFS=y
+CONFIG_DEVTMPFS_MOUNT=y
+
+CONFIG_DEFAULT_TARGET_ONLY=y
+CONFIG_BUILD_PATENTED=y
