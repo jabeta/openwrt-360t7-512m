@@ -43,6 +43,10 @@ jobs:
         working-directory: openwrt
         run: bash ../build-config/diy-ip.sh
 
+      - name: Enable factory.bin and sysupgrade.bin output
+        working-directory: openwrt
+        run: bash ../build-config/diy-factory.sh
+
       - name: Load custom config
         working-directory: openwrt
         run: |
