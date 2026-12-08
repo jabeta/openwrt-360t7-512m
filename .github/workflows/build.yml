@@ -60,9 +60,20 @@ jobs:
         working-directory: openwrt
         run: make -j$(nproc) download
 
+      - name: Check disk space
+        run: df -h . && echo "=== runner disk above ==="
+
       - name: Compile firmware
         working-directory: openwrt
-        run: make -j$(nproc)
+        run: |
+          set +e
+          make -j$(nproc) 2>&1 | tee ../compile.log
+          rc=${PIPESTATUS[0]}
+          if [ $rc -ne 0 ]; then
+            echo "=== 首次编译失败，用 V=s 单线程重跑定位真实错误 ==="
+            make -j1 V=s 2>&1 | tail -250
+            exit $rc
+          fi
 
       - name: Collect firmware
         run: |
