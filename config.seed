@@ -22,6 +22,11 @@ CONFIG_PACKAGE_wpad-openssl=n
 
 # SSR-Plus
 CONFIG_PACKAGE_luci-app-ssr-plus=y
+# Disable optional components whose dependencies are not provided by helloworld feed.
+# Http_Proxy pulls in 3proxy (missing package) and defaults to y on aarch64.
+# Kcptun pulls in kcptun-client (missing package), default n but set explicitly.
+# CONFIG_PACKAGE_luci-app-ssr-plus_INCLUDE_Http_Proxy is not set
+# CONFIG_PACKAGE_luci-app-ssr-plus_INCLUDE_Kcptun is not set
 
 # IPv6
 CONFIG_PACKAGE_luci-proto-ipv6=y
